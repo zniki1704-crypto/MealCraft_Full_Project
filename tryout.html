@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Meal Tracker</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .expandable { transition: max-height 0.5s ease; overflow: hidden; }
+  .slider-container { overflow: hidden; position: relative; width: 100%; }
+  .slider { display: flex; gap: 1rem; cursor: grab; scroll-behavior: smooth; }
+  .slider::-webkit-scrollbar { display: none; }
+</style>
+</head>
+
+<body class="bg-gray-100 p-8">
+
+<div class="max-w-5xl mx-auto bg-white shadow-md rounded-lg">
+  <h1 class="text-2xl font-bold p-4 border-b">Student Meal Plan Tracker</h1>
+  
+  <table class="w-full text-left border-collapse">
+    <tbody id="studentTable"></tbody>
+  </table>
+</div>
+
+<table class="w-full text-left border-collapse">
+  <tbody id="studentTable"></tbody>
+</table>
+
+<table class="w-full text-left border-collapse">
+  <tbody id="studentTable"></tbody>
+</table>
+
+<script>
+const students = [
+  { name: 'Messi' },
+  { name: 'Ronaldo' },
+  { name: 'Neymar' }
+];
+
+const table = document.getElementById('studentTable');
+let expandedRow = null;
+
+students.forEach((student, index) => {
+  const tr = document.createElement('tr');
+  tr.classList.add('cursor-pointer', 'border-b', 'hover:bg-gray-100');
+  tr.innerHTML = `<td class="p-4 font-medium">${student.name}</td>`;
+  table.appendChild(tr);
+
+  const expandTr = document.createElement('tr');
+  const expandTd = document.createElement('td');
+  expandTd.colSpan = 1;
+  expandTd.classList.add('p-4', 'bg-gray-50');
+
+  expandTd.innerHTML = `
+    <div class="expandable max-h-0 overflow-hidden transition-max-height duration-500">
+      <div class="grid grid-cols-3 gap-4">
+        ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(day => `
+          <div class="bg-white shadow rounded p-4">
+            <h2 class="font-bold mb-2">${day}</h2>
+            <p>Breakfast: Eggs & Toast</p>
+            <p>Lunch: Chicken Salad</p>
+            <p>Dinner: Fish & Veggies</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  expandTr.appendChild(expandTd);
+  table.appendChild(expandTr);
+
+  // Row expansion
+  tr.addEventListener('click', () => {
+    const expandableDiv = expandTd.querySelector('.expandable');
+    if (expandedRow && expandedRow !== expandableDiv) expandedRow.style.maxHeight = '0px';
+    if (expandableDiv.style.maxHeight === '0px' || expandableDiv.style.maxHeight === '') {
+      expandableDiv.style.maxHeight = '1000px'; // enough height for 2 rows
+      expandedRow = expandableDiv;
+    } else {
+      expandableDiv.style.maxHeight = '0px';
+      expandedRow = null;
+    }
+  });
+});
+</script>
+
+
+
+</body>
+</html>

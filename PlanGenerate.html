@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tourney:wdth,wght@100..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prosto+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</head>
+<body>
+
+   <header class="w-screen h-[900px] text-white bg-cover bg-center relative bg-fixed" style="background-image: url('pictures/pd2.jpeg');" class="bbg-black">
+<!-- Nav Bar -->
+<div class="absolute bottom-0 left-0 w-full h-[300px] bg-gradient-to-t from-black/90 to-transparent"></div>
+<div class="absolute bottom-100 left-0 w-full h-[100px] bg-gradient-to-b from-black/90 to-transparent"></div>        
+<div class="w-full h-16  flex justify-between items-center px-4 bg-opacity-60"class="bbg-black">
+  <div class="ml-10 z-50 mt-5">
+    <h1 style="font-family: 'Bring Race', cursive;" class="text-6xl logo-text tracking-widest">MealCraft</h1>
+  </div>
+
+  <div class="flex space-x-14 mr-20 z-50 mt-5">
+    <a href="index.html">
+    <button class="font-light text-[19px] tracking-widest logo-text  border-b-2 border-transparent hover:border-blue-500 transition duration-300" style="font-family: 'Tilt Warp', sans-serif;">Home</button>
+    </a>
+    <a href="PlanGenerate.html">
+    <button class="font-light text-[19px] tracking-widest logo-text  border-b-2 border-transparent hover:border-blue-500 transition duration-300" style="font-family: 'Tilt Warp', sans-serif;">Generate Plan/Login</button>
+    </a>
+    <a href="profile.html">
+    <button class="font-light text-[19px] tracking-widest logo-text  border-b-2 border-transparent hover:border-blue-500 transition duration-300" style="font-family: 'Tilt Warp', sans-serif;">Profile</button>
+    </a>
+  </div>
+
+<div class="w-auto h-auto absolute ml-[340px] mt-[500px]" class="bbg-black">
+  <img src="pictures/line.jpeg" class="h-full object-contain" alt="decorative line" style="filter: brightness(8.8) contrast(9.3);">
+</div>
+</div>
+   
+     <div class="ml-[500px] w-2 h-2 absolute mt-[450px] opacity-40"class="bbg-black">
+      <h1 class="text-[270px]" style="font-family: 'Black Ops One', sans-serif; color: transparent; -webkit-text-stroke: 2px white;">MEAL</h1>
+    </div>
+    <div class="flex justify-center mt-40 text-9xl ml-[60px] "class="bbg-black">
+      <h1 class="space-x-4" style="font-family: 'Tilt Warp', sans-serif;">Healthy Living Starts with <span class="text-blue-700 space-x-4">MealCraft.</span></h1>
+    </div>
+</header>
+            
+ <div class="w-screen h-[1000px] relative  flex-col items-center justify-start  space-y-10 pt-[0px] pb-[50px]  opacity-100 transition-opacity duration-500 seller-form-js mt-[110px]">
+      <h1 class="text-[55px] font-extrabold ml-[190px] italic absolute top-[220px] z-50 tracking-wider">Transforming the way you eat and live.</h1>
+      <div class="w-[485px] h-[2px] bg-black ml-[230px] top-[390px] absolute"class="bbg-black"></div>
+      <div class="w-auto h-auto top-[80px] opacity-20 absolute left-96 ">
+        <h1 class="text-[120px] z-0 absolute left-[370px] w-[750px] h-[150px] top-[240px]" style="font-family: 'Black Ops One', sans-serif; color: transparent; -webkit-text-stroke: 2px rgb(0, 0, 0);">
+          MealCraft !
+        </h1>
+      </div>
+      <span id="selected-plan-text" class="text-4xl font-extrabold ml-[230px] italic">
+      </span>
+      <p class="text-2xl absolute left-[230px] top-[420px] font-bold ">Please fill your information</p>
+      <input type="text" placeholder="Name*"  class="js-name-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[227px] top-[470px] user-input-weight" >
+      <p  class=" w-[450px] h-[50px]   absolute left-[227px] top-[520px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="RollNo*"class="js-RollNo-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[727px] top-[470px] user-input-height">
+      <p  class=" w-[450px] h-[50px]   absolute left-[227px] top-[620px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="Age*"  class="js-Age-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[227px] top-[570px] user-input-age">
+      <p  class=" w-[450px] h-[50px]   absolute left-[727px] top-[620px] opacity-70">This Field Is Required*</p>
+      <p  class=" w-[450px] h-[50px]   absolute left-[227px] top-[720px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="Weight*" class="js-Weight-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[727px] top-[570px] user-input-gender">
+      <p  class=" w-[450px] h-[50px]   absolute left-[727px] top-[520px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="E-mail*"  class="js-E-mail-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[227px] top-[670px] user-input-duration">
+      <p  class=" w-[450px] h-[50px]   absolute left-[727px] top-[720px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="Phone-Number*"  class="js-Phone-Number-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[727px] top-[670px] user-input-goal" >
+      <p  class=" w-[450px] h-[50px]   absolute left-[727px] top-[790px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="Password*"  class="js-Password-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[727px] top-[770px] user-Password-goal" >
+      <p  class=" w-[450px] h-[50px] absolute left-[727px] top-[820px] opacity-70">This Field Is Required*</p>
+      <input type="text" placeholder="Class*"  class="js-Class-field border-b-black w-[450px] h-[50px]  border-b-2  focus:outline-none absolute left-[227px] top-[770px] user-input-weight" >
+      <p  class=" w-[450px] h-[50px]   absolute left-[227px] top-[820px] opacity-70">This Field Is Required*</p>
+     <select class="js-Gender-select w-[100px] h-[50px] text-[16px] absolute left-[227px] top-[870px] opacity-70 border-b-black border-b-2 focus:outline-none">
+        <option value="">GENDER</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select> 
+
+     <div class="w-auto h-auto top-[770px] opacity-20 absolute left-96 ">
+        <h1 class="text-[68px] z-0 absolute left-[320px] w-[650px] h-[150px] top-[100px]" style="font-family: 'Black Ops One', sans-serif; color: transparent; -webkit-text-stroke: 2px rgb(0, 0, 0);">
+    Wellness on Your Plate.
+        </h1>
+      </div> 
+
+    <button class="js-sub-btn w-64 h-20 text-white -skew-x-12 bg-blue-800 opacity-100 text-[22px] top-[980px] left-56  absolute" style="font-family: 'Tilt Warp', sans-serif;" id="get-plan-btn">
+    Submit !!
+    </button>
+    <div class="absolute w-[1250px] h-96 bg-gradient-to-b from-[#9aa7ff] via-[#c2d4ff] to-[#ffffff] rounded-full blur-xl left-[130px] -z-20"></div>
+</div>
+<div class="w-[720px] h-[140px] justify-center items-center flex bg-gray-900 ml-[450px] relative rounded-3xl opacity-0 translate-y-1/2 show-toast transition-transform duration-1000 ease-in-out">
+   <div class="w-[700px] h-[110px]  bg-gray-700 rounded-2xl ml-[3px]  absolute justify-center items-center flex">
+      <h1 class="font-bold text-white text-[28px]" >Your personalized MEAL plan has been loaded !</h1>
+   </div>
+</div>
+
+  <div class="overflow-x-hidden w-screen h-[680px] relative top-[300px]">
+    <button id="slide-left" class="absolute left-4 top-[260px] w-[100px] h-[50px] z-50 text-6xl text-black font-extrabold rounded-full shadow-lg bg-white justify-center items-center flex">
+      <span class="pb-3">
+        ←
+      </span></button>
+      <button id="slide-right" class="absolute right-4 top-[260px] w-[100px] h-[50px] z-50 text-6xl text-black font-extrabold rounded-full shadow-lg bg-white justify-center items-center flex">
+        <span class="pb-3">
+          →
+        </span></button>
+
+      <div id="slider-viewport" class="w-[1200px] overflow-hidden relative ml-[163px]">
+        <div id="slider-track" class="flex transition-transform duration-500 ease-in-out ">
+          <!-- Slides injected here -->
+        </div>
+      </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
